@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "name": "snapshot-restore-chain-audit",
+  "title": "Snapshot Restore Chain Audit",
+  "summary": "Check whether a declared incremental backup chain reaches a verified full backup without missing parents or inconsistent chronology.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py input.json",
+    "inputs": "Backup records with unique ID, dataset, capture timestamp, kind (full/incremental), parent ID and verified flag; target IDs.",
+    "outputs": "Per-target restore chain or explicit blocker, and overall chain completeness gate.",
+    "documentation": "README.md",
+    "limitations": "Caller-normalized inventory only; does not read backup data, authenticate verification flags or certify successful restoration. Models a single parent per incremental backup."
+  },
+  "source_files": [
+    "tool.py"
+  ],
+  "test_files": [
+    "test_tool.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "backup",
+    "disaster-recovery",
+    "snapshot",
+    "restore",
+    "data-integrity",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source",
+    "offline-tools"
+  ],
+  "hashtags": [
+    "#Backup",
+    "#DisasterRecovery",
+    "#Snapshot",
+    "#Restore",
+    "#DataIntegrity",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource",
+    "#OfflineTools"
+  ],
+  "discovery_text": "Check whether a declared incremental backup chain reaches a verified full backup without missing parents or inconsistent chronology. Inputs: Backup records with unique ID, dataset, capture timestamp, kind (full/incremental), parent ID and verified flag; target IDs. Outputs: Per-target restore chain or explicit blocker, and overall chain completeness gate. Limits: Caller-normalized inventory only; does not read backup data, authenticate verification flags or certify successful restoration. Models a single parent per incremental backup.",
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not an execution authorization or standardized tool schema"
+}

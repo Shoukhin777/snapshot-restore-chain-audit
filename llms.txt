@@ -1,0 +1,21 @@
+# Snapshot Restore Chain Audit
+
+> Check whether a declared incremental backup chain reaches a verified full backup without missing parents or inconsistent chronology.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Backup records with unique ID, dataset, capture timestamp, kind (full/incremental), parent ID and verified flag; target IDs.
+- Output: Per-target restore chain or explicit blocker, and overall chain completeness gate.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Caller-normalized inventory only; does not read backup data, authenticate verification flags or certify successful restoration. Models a single parent per incremental backup.
